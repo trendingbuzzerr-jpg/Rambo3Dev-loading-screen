@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rambo3Dev Premium Loading Screen V3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="noselect">
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Background Video -->
+    <div class="video-bg">
+        <video autoplay muted loop playsinline>
+            <source src="video/freestockvideo.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- ==================== TOP BAR ==================== -->
+    <header class="top-bar">
+        <!-- Left: Welcome -->
+        <div class="top-left">
+            <div class="welcome-box glass">
+                <div class="welcome-accent"></div>
+                <div class="welcome-content">
+                    <h2 class="welcome-title">Welcome, <span class="glow-text" id="playerName">Player</span></h2>
+                    <p class="welcome-sub" id="welcomeText">Loading your adventure...</p>
+                    <p class="welcome-meta" id="connectionMeta"></p>
+                </div>
+            </div>
+        </div>
+        <!-- Right: Controls -->
+        <div class="top-right">
+            <div class="controls-box glass">
+                <div class="ctrl"><kbd>↑</kbd> Vol+</div>
+                <div class="ctrl"><kbd>↓</kbd> Vol−</div>
+                <div class="ctrl"><kbd>← →</kbd> Track</div>
+                <div class="ctrl active" id="muteCtrl"><kbd>SPACE</kbd> <span id="muteLabel">Mute</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CENTER LOGO ==================== -->
+    <div class="center-logo">
+        <img src="logo/logo.png" alt="Logo" id="mainLogo">
+        <div class="logo-ring"></div>
+    </div>
+
+    <!-- ==================== LEFT PANEL ==================== -->
+    <section class="panel-left">
+        <!-- News Card -->
+        <div class="card glass anim-up" style="--delay: 0.2s">
+            <div class="card-head">
+                <span class="dot blue"></span>
+                <span class="card-label">UPDATES & NEWS</span>
+                <span class="card-tag">2024-08-30</span>
+            </div>
+            <div class="card-content">
+                <div class="news-row">
+                    <span class="badge badge-new">NEW</span>
+                    <span>Custom housing system — buy & customize your own home!</span>
+                </div>
+                <div class="news-row">
+                    <span class="badge badge-event">EVENT</span>
+                    <span>Weekend car meet — prizes include cash & exclusive skins.</span>
+                </div>
+                <div class="news-row">
+                    <span class="badge badge-fix">FIX</span>
+                    <span>Fixed random disconnects during heist missions.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Server Info Card -->
+        <div class="card glass anim-up" style="--delay: 0.4s">
+            <div class="card-head">
+                <span class="dot cyan"></span>
+                <span class="card-label">SERVER INFO</span>
+            </div>
+            <div class="card-content compact">
+                <div class="info-row"><span class="info-key">Server</span><span class="info-val" id="srvName">Rambo's FiveM Roleplay</span></div>
+                <div class="info-row"><span class="info-key">Address</span><span class="info-val" id="srvAddr">Connecting...</span></div>
+                <div class="info-row"><span class="info-key">Players</span><span class="info-val"><span id="plrCount">--</span> / <span id="plrMax">--</span></span></div>
+                <div class="info-row"><span class="info-key">Type</span><span class="info-val">Semi-realistic RP</span></div>
+            </div>
+        </div>
+
+        <!-- Rules Card -->
+        <div class="card glass anim-up" style="--delay: 0.6s">
+            <div class="card-head">
+                <span class="dot orange"></span>
+                <span class="card-label">SERVER RULES</span>
+            </div>
+            <div class="card-content compact">
+                <div class="rule-row"><span class="rule-num">01</span>Respect all players and staff at all times.</div>
+                <div class="rule-row"><span class="rule-num">02</span>No random deathmatch (RDM) or vehicle deathmatch (VDM).</div>
+                <div class="rule-row"><span class="rule-num">03</span>Stay in character — do not break roleplay in-game.</div>
+                <div class="rule-row"><span class="rule-num">04</span>No exploits, hacks, or cheating of any kind.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RIGHT PANEL ==================== -->
+    <section class="panel-right">
+        <!-- Staff Card -->
+        <div class="card glass anim-up" style="--delay: 0.3s">
+            <div class="card-head">
+                <span class="dot purple"></span>
+                <span class="card-label">STAFF TEAM</span>
+            </div>
+            <div class="staff-grid">
+                <div class="staff-item">
+                    <img src="logo/person1.png" alt="Staff">
+                    <div class="staff-info">
+                        <span class="staff-name">Rambo</span>
+                        <span class="staff-role r-owner">Owner</span>
+                    </div>
+                </div>
+                <div class="staff-item">
+                    <img src="logo/person2.png" alt="Staff">
+                    <div class="staff-info">
+                        <span class="staff-name">Rambo</span>
+                        <span class="staff-role r-manager">Manager</span>
+                    </div>
+                </div>
+                <div class="staff-item">
+                    <img src="logo/person3.png" alt="Staff">
+                    <div class="staff-info">
+                        <span class="staff-name">Rambo</span>
+                        <span class="staff-role r-dev">Developer</span>
+                    </div>
+                </div>
+                <div class="staff-item">
+                    <img src="logo/person4.png" alt="Staff">
+                    <div class="staff-info">
+                        <span class="staff-name">Rambo</span>
+                        <span class="staff-role r-admin">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Log Card -->
+        <div class="card glass anim-up" style="--delay: 0.5s">
+            <div class="card-head">
+                <span class="dot green"></span>
+                <span class="card-label">LOADING ACTIVITY</span>
+                <span class="card-tag" id="resCount">0 resources</span>
+            </div>
+            <div class="activity-log" id="activityLog">
+                <div class="log-entry"><span class="log-dot"></span><span>Waiting for connection...</span></div>
+            </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-row anim-up" style="--delay: 0.7s">
+            <a class="social-btn glass" href="#" onclick="openLink('https://discord.gg/tajGY2tSN7')"><i class="fa-brands fa-discord"></i></a>
+            <a class="social-btn glass" href="#" onclick="openLink('https://www.youtube.com/@Rambo3Dev')"><i class="fa-brands fa-youtube"></i></a>
+            <a class="social-btn glass" href="#" onclick="openLink('https://rambo3dev-shop.tebex.io/')"><i class="fa-solid fa-store"></i></a>
+            <a class="social-btn glass" href="#" onclick="openLink('https://twitter.com')"><i class="fa-brands fa-x-twitter"></i></a>
+            <a class="social-btn glass" href="#" onclick="openLink('https://tiktok.com')"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+    </section>
+
+    <!-- ==================== BOTTOM BAR ==================== -->
+    <footer class="bottom-bar">
+        <!-- Loading Progress -->
+        <div class="progress-section">
+            <div class="progress-top">
+                <span class="status-text" id="statusText">JOINING SERVER</span>
+                <span class="pct-text" id="pctText">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill">
+                    <div class="progress-shine"></div>
+                </div>
+            </div>
+            <p class="detail-text" id="detailText">Establishing connection...</p>
+        </div>
+
+        <!-- Music Player -->
+        <div class="music-player glass">
+            <div class="music-visual">
+                <span class="bar b1"></span>
+                <span class="bar b2"></span>
+                <span class="bar b3"></span>
+                <span class="bar b4"></span>
+                <span class="bar b5"></span>
+            </div>
+            <div class="music-meta">
+                <span class="music-label">NOW PLAYING</span>
+                <span class="music-title" id="songname">Loading track...</span>
+            </div>
+            <div class="music-vol">
+                <div class="vol-track">
+                    <div class="vol-fill" id="volFill"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio -->
+    <audio id="audioPlayer" autoplay loop hidden></audio>
+
+    <script src="script/main.js"></script>
+</body>
+</html>
